@@ -1,0 +1,7 @@
+CanopyMRV is an agentic carbon-credit MRV cockpit for Casper.
+The agent reads a project evidence bundle, scores vegetation recovery, climate consistency, auditor confidence, registry completeness, freshness, and conflict risks.
+For the clean mangrove case, the agent returns ISSUE, a high MRV score, deterministic SHA-256 evidence and report hashes, and one thousand two hundred eighty demo credits.
+The proof payload shows the exact Casper registry path: register_project first, then submit_assessment.
+When we switch to the conflict bundle, weak evidence and registry risk trigger FREEZE, zero credits, and visible risk flags.
+The contract source is compile-checked Odra and Casper code with owner and authorized-agent write controls.
+CanopyMRV turns carbon MRV into an auditable agent-to-Casper workflow.

@@ -1,0 +1,42 @@
+{
+  "projectId": "KM-MANGROVE-042",
+  "projectName": "Kampot Mangrove Restoration",
+  "region": "Kampot, Cambodia",
+  "methodology": "VM0033 tidal wetland restoration",
+  "reportingPeriod": {
+    "start": "2026-01-01",
+    "end": "2026-06-30"
+  },
+  "submittedAt": "2026-07-04T12:00:00.000Z",
+  "requestedCredits": 1280,
+  "satellite": {
+    "provider": "CanopySat demo fixture",
+    "baselineNdvi": 0.43,
+    "currentNdvi": 0.68,
+    "canopyCoverChangePercent": 18.4,
+    "cloudCoverPercent": 7.5,
+    "sampleCount": 18
+  },
+  "climate": {
+    "rainfallPercentOfNormal": 96,
+    "stormAnomalyFlag": false,
+    "droughtAlert": false
+  },
+  "auditor": {
+    "name": "BlueLedger MRV Lab",
+    "confidence": 0.91,
+    "siteVisitDate": "2026-06-22",
+    "issuesFound": 0
+  },
+  "registry": {
+    "baselineDocumentHash": "bafybeicampotbaselineclean",
+    "landTitleVerified": true,
+    "methodologyDocumented": true,
+    "doubleIssuanceCheck": "clear"
+  },
+  "community": {
+    "stewardshipAgreement": true,
+    "complaintCount": 0
+  },
+  "conflicts": []
+}

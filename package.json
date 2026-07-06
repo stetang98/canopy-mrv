@@ -1,0 +1,25 @@
+{
+  "name": "canopy-mrv",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agentic carbon MRV registry prototype for the Casper Agentic Buildathon.",
+  "scripts": {
+    "test": "vitest run --config vitest.config.ts",
+    "build": "pnpm --filter @canopymrv/core build && pnpm --filter @canopymrv/web build",
+    "contract:check": "cd contracts/canopy-mrv-registry && cargo fmt --check && cargo clippy -- -D warnings && cargo check && cargo check --target wasm32-unknown-unknown",
+    "dev": "pnpm --filter @canopymrv/web dev --host 127.0.0.1",
+    "demo:agent": "pnpm --filter @canopymrv/core demo -- ../../fixtures/evidence/mangrove-clean.json",
+    "demo:conflict": "pnpm --filter @canopymrv/core demo -- ../../fixtures/evidence/mangrove-conflict.json",
+    "typecheck": "pnpm --filter @canopymrv/core typecheck && pnpm --filter @canopymrv/web typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.10"
+  },
+  "packageManager": "pnpm@11.7.0"
+}

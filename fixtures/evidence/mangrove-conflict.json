@@ -1,0 +1,53 @@
+{
+  "projectId": "KM-MANGROVE-042",
+  "projectName": "Kampot Mangrove Restoration",
+  "region": "Kampot, Cambodia",
+  "methodology": "VM0033 tidal wetland restoration",
+  "reportingPeriod": {
+    "start": "2026-01-01",
+    "end": "2026-06-30"
+  },
+  "submittedAt": "2026-07-04T12:00:00.000Z",
+  "requestedCredits": 1280,
+  "satellite": {
+    "provider": "CanopySat demo fixture",
+    "baselineNdvi": 0.43,
+    "currentNdvi": 0.47,
+    "canopyCoverChangePercent": 2.1,
+    "cloudCoverPercent": 38.2,
+    "sampleCount": 5
+  },
+  "climate": {
+    "rainfallPercentOfNormal": 62,
+    "stormAnomalyFlag": true,
+    "droughtAlert": true
+  },
+  "auditor": {
+    "name": "BlueLedger MRV Lab",
+    "confidence": 0.54,
+    "siteVisitDate": "2026-03-05",
+    "issuesFound": 3
+  },
+  "registry": {
+    "baselineDocumentHash": "bafybeicampotbaselineconflict",
+    "landTitleVerified": false,
+    "methodologyDocumented": true,
+    "doubleIssuanceCheck": "possible_duplicate"
+  },
+  "community": {
+    "stewardshipAgreement": false,
+    "complaintCount": 4
+  },
+  "conflicts": [
+    {
+      "severity": "major",
+      "source": "registry-crosscheck",
+      "message": "Possible duplicate issuance against an overlapping project boundary."
+    },
+    {
+      "severity": "minor",
+      "source": "community-report",
+      "message": "Four unresolved land stewardship complaints."
+    }
+  ]
+}

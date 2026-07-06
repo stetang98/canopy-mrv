@@ -1,0 +1,36 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
+target/
+coverage/
+*.log
+
+# Local/generated demo media. Keep the final v5 video and thumbnails tracked for submission.
+docs/95da9b8cd999112a5f918f98434d311d.webm
+docs/canopy-mrv-demo.mp4
+docs/canopy-mrv-demo_v2.mp4
+docs/canopy-mrv-demo_v3.mp4
+docs/canopy-mrv-demo_v4.mp4
+docs/canopy-mrv-demo-thumb-*.png
+docs/canopy-mrv-demo_v2-thumb-*.png
+docs/canopy-mrv-demo_v3-thumb-*.png
+docs/canopy-mrv-demo_v4-thumb-*.png
+docs/canopy-mrv-demo-narration.aiff
+docs/canopy-mrv-demo-screen.webm
+docs/canopy-mrv-demo-screen_v3.webm
+docs/canopy-mrv-demo-narration_edge_v2.mp3
+docs/canopy-mrv-demo-subtitles_edge_v2.vtt
+docs/canopy-mrv-demo-subtitles_v3.ass
+docs/canopy-mrv-demo-subtitles_v4.ass
+docs/canopy-mrv-demo-subtitles_v5.ass
+
+# Local review handoff artifacts; keep these in zip handoffs, not public GitHub.
+docs/CODE_REVIEW_REPORT_*.md
+docs/REVIEWER_HANDOFF.md
+docs/TEAMMATE_CODE_REVIEW_HANDOFF.md
+docs/VIDEO_UPLOAD_NOTES.md
+docs/superpowers/

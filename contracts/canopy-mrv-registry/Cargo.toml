@@ -1,0 +1,13 @@
+[package]
+name = "canopy-mrv-registry"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+odra = "=2.8.2"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(odra_module, values(\"CanopyMrvRegistry\"))"] }
