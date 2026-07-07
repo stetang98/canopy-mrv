@@ -16,6 +16,7 @@ Most competing BUIDLs in the Casper Agentic Buildathon cluster around generic RW
   - `fixtures/evidence/mangrove-conflict.json`
 - Tested TypeScript registry model for the web/CLI demo flow.
 - Compile-checked Casper/Odra contract source with owner/agent write authorization.
+- Live Casper Testnet deployment with example `register_project` and `submit_assessment` transactions.
 - Web cockpit with scenario switching, evidence rows, risk flags, hashes, and logical Casper payload previews.
 - CLI demo that emits JSON for both the agent report and logical Casper payload previews.
 
@@ -110,6 +111,8 @@ Testnet proof:
 - WASM hash: `contract-wasm-b94b39dbdfceffe0543d563a3d09f73a86d3fb2e3bfa907fbe41e8765c5f7001`
 - Deployment account: `0150c8174c9c14318b0a156a97b1d0f5fac3eaa175f599ebf6865364dfbfb15384`
 - Example `register_project` transaction: `b4876886ba0e344a3c91f50fca899f11006e8a4f03ab5b19f2c5de80e9b8cd72`
+- Example `submit_assessment` transaction: `343b57f7ff83a633d89540bd51224708473e2f2013a531fb37bf00fbf4b1d082`
+- Example `submit_assessment` explorer: `https://testnet.cspr.live/transaction/343b57f7ff83a633d89540bd51224708473e2f2013a531fb37bf00fbf4b1d082`
 
 This repository does not include Odra host/runtime contract tests yet. The web app still presents logical Casper payload previews rather than signing contract calls from the browser.
 
@@ -139,17 +142,16 @@ Mobile:
 
 - Demo evidence is fixture-based, not a live satellite/auditor API.
 - Casper/Odra behavior is compile-checked at source level; add Odra host/runtime tests before treating contract behavior as fully tested.
-- The contract is deployed and a `register_project` example transaction is recorded, but `submit_assessment` is not yet submitted from this repo because its Odra `Verdict` enum is exposed as `CLType::Any`; add an Odra-aware caller or runtime harness before claiming an on-chain assessment write.
+- The web app presents logical Casper payload previews; Testnet deployment and example contract calls are documented separately instead of being browser-signed from the UI.
 - `pnpm-workspace.yaml` contains temporary Vitest release-age exclusions added by pnpm during urgent security upgrades; remove them after the release-age policy window passes.
 
 ## Remaining Submission Items
 
-Current status: this repository demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, built Casper/Odra WASM artifact, live Casper Testnet deployment, and a successful on-chain `register_project` example.
+Current status: this repository demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, built Casper/Odra WASM artifact, live Casper Testnet deployment, one successful on-chain `register_project` example, and one successful on-chain clean-case `submit_assessment` example.
 
 Before final DoraHacks submission:
 
 - add a hosted demo URL if available
-- optionally add an Odra-aware `submit_assessment` transaction hash
 
 ## Team
 

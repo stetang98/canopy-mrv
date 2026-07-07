@@ -16,9 +16,9 @@ CanopyMRV is an agentic MRV prototype for carbon-credit issuance and risk contro
 
 The web cockpit shows two judge-ready scenarios: a clean mangrove restoration bundle that produces an ISSUE verdict, and a conflicting bundle that produces a FREEZE verdict. Each run displays the evidence hash, report hash, risk flags, registry projection, and logical Casper payload preview for `register_project` and `submit_assessment`.
 
-The repository includes compile-checked Casper/Odra registry contract source with source-level owner/authorized-agent write controls, score validation, freeze behavior, latest-assessment storage, and checked credit arithmetic. A local Casper/Odra WASM artifact has been built at `contracts/canopy-mrv-registry/wasm/CanopyMrvRegistry.wasm` and deployed to Casper Testnet. The deployment account also executed one successful `register_project` call for the clean demo project.
+The repository includes compile-checked Casper/Odra registry contract source with source-level owner/authorized-agent write controls, score validation, freeze behavior, latest-assessment storage, and checked credit arithmetic. A local Casper/Odra WASM artifact has been built at `contracts/canopy-mrv-registry/wasm/CanopyMrvRegistry.wasm` and deployed to Casper Testnet. The deployment account executed one successful `register_project` call and one successful clean-case `submit_assessment` call for the demo project.
 
-Current status: this submission demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, built Casper/Odra WASM artifact, live Casper Testnet deployment, and a successful on-chain `register_project` example. It does not yet claim Odra host/runtime test coverage or an on-chain `submit_assessment` call.
+Current status: this submission demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, built Casper/Odra WASM artifact, live Casper Testnet deployment, a successful on-chain `register_project` example, and a successful on-chain clean-case `submit_assessment` example. It does not yet claim Odra host/runtime test coverage or browser-signed Casper transactions from the web UI.
 
 ## Track Fit
 
@@ -77,7 +77,7 @@ Recorded video flow:
 4. Show `register_project` and `submit_assessment` logical payload previews.
 5. Switch to conflict scenario -> FREEZE.
 6. Point to risk flags and zero credits.
-7. Mention Casper/Odra contract source is compile-checked, the WASM artifact is built, the registry is deployed to Casper Testnet, and the demo project registration was submitted on-chain.
+7. Mention Casper/Odra contract source is compile-checked, the WASM artifact is built, the registry is deployed to Casper Testnet, and the clean demo project registration plus assessment were submitted on-chain.
 
 ## How To Run
 
@@ -110,15 +110,15 @@ If that port is busy, Vite will print another local port.
 - Deployed package hash: `hash-83ea74960c52916ed6acef556c5cb3133a69599bf244ea178130f47bec1fbcd0`.
 - Deployed contract hash: `contract-a33100431b65248f7a870cbce288f07e62c82b20e06abd6f5443adf87ce9c16b`.
 - Example `register_project` transaction: `b4876886ba0e344a3c91f50fca899f11006e8a4f03ab5b19f2c5de80e9b8cd72`.
+- Example `submit_assessment` transaction: `343b57f7ff83a633d89540bd51224708473e2f2013a531fb37bf00fbf4b1d082`.
 - Local dev-server smoke check returned the Vite app, and the production bundle contains the clean/conflict scenario labels plus `report_score` / `contract_score_u8` payload fields.
 
 ## Future Work
 
 - Add Odra host/runtime tests for contract permission, freeze, and checked-arithmetic behavior.
-- Add an Odra-aware caller for `submit_assessment`, whose `Verdict` enum is exposed as `CLType::Any` and cannot be represented by plain `casper-client` JSON args.
 - Connect real satellite/auditor data providers.
 - Add x402/MCP paid evidence retrieval step.
-- Store live `submit_assessment` hashes and report hashes in final submission once the Odra-aware caller is added.
+- Add browser wallet signing or a backend relayer if the web cockpit should submit Casper transactions directly.
 
 ## Casper Testnet Proof Fields
 
@@ -130,5 +130,7 @@ Contract hash: contract-a33100431b65248f7a870cbce288f07e62c82b20e06abd6f5443adf8
 Deployment account: 0150c8174c9c14318b0a156a97b1d0f5fac3eaa175f599ebf6865364dfbfb15384
 Example register_project transaction: b4876886ba0e344a3c91f50fca899f11006e8a4f03ab5b19f2c5de80e9b8cd72
 Example register_project explorer URL: https://testnet.cspr.live/transaction/b4876886ba0e344a3c91f50fca899f11006e8a4f03ab5b19f2c5de80e9b8cd72
-Example submit_assessment transaction: not yet submitted; requires Odra-aware serialization for the Verdict enum / CLType::Any argument.
+Example submit_assessment transaction: 343b57f7ff83a633d89540bd51224708473e2f2013a531fb37bf00fbf4b1d082
+Example submit_assessment explorer URL: https://testnet.cspr.live/transaction/343b57f7ff83a633d89540bd51224708473e2f2013a531fb37bf00fbf4b1d082
+Example submit_assessment payload: project KM-MANGROVE-042, score 91, verdict 0 (Issue), requested credits 1280
 ```

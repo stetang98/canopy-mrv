@@ -2,7 +2,7 @@
 
 Current status: deployed to Casper Testnet and verified through `casper-client get-transaction` plus account named keys.
 
-CanopyMRV currently demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, a local Casper/Odra WASM artifact, a live Casper Testnet deployment, and one successful `register_project` transaction.
+CanopyMRV currently demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, a local Casper/Odra WASM artifact, a live Casper Testnet deployment, one successful `register_project` transaction, and one successful clean-case `submit_assessment` transaction.
 
 ## Local Tooling Status
 
@@ -111,9 +111,9 @@ canopy_mrv_registry_package_hash = hash-83ea74960c52916ed6acef556c5cb3133a69599b
 canopy_mrv_registry_package_hash_access_token = present; URef value intentionally omitted
 ```
 
-## Example Contract Transaction
+## Example Contract Transactions
 
-The deployed contract was called once with the clean demo project registration payload:
+The deployed contract was first called with the clean demo project registration payload:
 
 ```text
 Entry point: register_project
@@ -126,4 +126,21 @@ Region: Kampot, Cambodia
 Methodology: VM0033 tidal wetland restoration
 ```
 
-`submit_assessment` has not been submitted yet. The deployed ABI exposes the Odra `Verdict` enum as `CLType::Any`, and `casper-client` explicitly cannot represent `Any` through JSON session args. The correct next step is an Odra-aware caller or host/runtime test harness that serializes `Verdict::Issue` safely.
+The same deployed contract was then called with the clean demo assessment payload:
+
+```text
+Entry point: submit_assessment
+Transaction hash: 343b57f7ff83a633d89540bd51224708473e2f2013a531fb37bf00fbf4b1d082
+Explorer URL: https://testnet.cspr.live/transaction/343b57f7ff83a633d89540bd51224708473e2f2013a531fb37bf00fbf4b1d082
+Block height: 8425465
+Block hash: 36eb9a1bc588becfe0e57ac8d7cba43c4b4fef88cf6927bfd4c177962645b005
+Project ID: KM-MANGROVE-042
+Evidence hash: sha256:30a8045b87e8bfd35b7c3bf261fdf57af0455707069d03fe1e03412210fc2956
+Report hash: sha256:06689677a815a1dd1b9f18fed0668f607009d53441750644628b4328c8e657f2
+Score: 91
+Verdict: 0 (Issue)
+Requested credits: 1280
+Execution error: null
+```
+
+The deployed ABI exposes `submit_assessment.verdict` as `U8`. The clean demo submitted `Issue` as `0`, matching the contract enum order.
