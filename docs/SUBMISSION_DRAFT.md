@@ -1,6 +1,6 @@
 # DoraHacks Submission Draft
 
-Use this as copy-paste source for the Casper Agentic Buildathon submission. Replace only the hosted demo URL and Casper Testnet proof fields after deployment.
+Use this as copy-paste source for the Casper Agentic Buildathon submission. Replace only the hosted demo URL if a hosted web app is added.
 
 ## Project Name
 
@@ -16,9 +16,9 @@ CanopyMRV is an agentic MRV prototype for carbon-credit issuance and risk contro
 
 The web cockpit shows two judge-ready scenarios: a clean mangrove restoration bundle that produces an ISSUE verdict, and a conflicting bundle that produces a FREEZE verdict. Each run displays the evidence hash, report hash, risk flags, registry projection, and logical Casper payload preview for `register_project` and `submit_assessment`.
 
-The repository includes compile-checked Casper/Odra registry contract source with source-level owner/authorized-agent write controls, score validation, freeze behavior, latest-assessment storage, and checked credit arithmetic. A local Casper/Odra WASM artifact has been built at `contracts/canopy-mrv-registry/wasm/CanopyMrvRegistry.wasm`. Live Testnet deployment and runtime-tested contract behavior are intentionally not claimed until a funded Casper Testnet account, a recorded transaction hash, and Odra host/runtime tests are available.
+The repository includes compile-checked Casper/Odra registry contract source with source-level owner/authorized-agent write controls, score validation, freeze behavior, latest-assessment storage, and checked credit arithmetic. A local Casper/Odra WASM artifact has been built at `contracts/canopy-mrv-registry/wasm/CanopyMrvRegistry.wasm` and deployed to Casper Testnet. The deployment account also executed one successful `register_project` call for the clean demo project.
 
-Current status: this submission demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, and built Casper/Odra WASM artifact. It does not yet claim a live Casper Testnet deployment or real transaction hash.
+Current status: this submission demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, built Casper/Odra WASM artifact, live Casper Testnet deployment, and a successful on-chain `register_project` example. It does not yet claim Odra host/runtime test coverage or an on-chain `submit_assessment` call.
 
 ## Track Fit
 
@@ -57,7 +57,7 @@ Open the Local URL printed by Vite, usually http://127.0.0.1:5173/.
 If that port is busy, Vite will print another local port.
 ```
 
-TODO: add hosted URL after deployment.
+Hosted web demo is not available yet. Use the public demo video and local run instructions below.
 
 ## Demo Video
 
@@ -77,7 +77,7 @@ Recorded video flow:
 4. Show `register_project` and `submit_assessment` logical payload previews.
 5. Switch to conflict scenario -> FREEZE.
 6. Point to risk flags and zero credits.
-7. Mention Casper/Odra contract source is compile-checked and a WASM artifact has been built; final Testnet proof still requires funded key and recorded transaction hash.
+7. Mention Casper/Odra contract source is compile-checked, the WASM artifact is built, the registry is deployed to Casper Testnet, and the demo project registration was submitted on-chain.
 
 ## How To Run
 
@@ -106,23 +106,29 @@ If that port is busy, Vite will print another local port.
 - High-severity npm audit clean.
 - Casper/Odra contract source passes host and WASM target compile checks through `pnpm contract:check`.
 - Casper/Odra deployment WASM built locally at `contracts/canopy-mrv-registry/wasm/CanopyMrvRegistry.wasm` with SHA-256 `4890c3845baf20ab9f16be6e7d3de4083ea6d137a6e88b3d0aadfc3668da4511`.
+- Casper Testnet deployment transaction: `b7894174d8ecbfcfaf9c6489ef585350682327e1743d81cc8d5f2c3e7f73209b`.
+- Deployed package hash: `hash-83ea74960c52916ed6acef556c5cb3133a69599bf244ea178130f47bec1fbcd0`.
+- Deployed contract hash: `contract-a33100431b65248f7a870cbce288f07e62c82b20e06abd6f5443adf87ce9c16b`.
+- Example `register_project` transaction: `b4876886ba0e344a3c91f50fca899f11006e8a4f03ab5b19f2c5de80e9b8cd72`.
 - Local dev-server smoke check returned the Vite app, and the production bundle contains the clean/conflict scenario labels plus `report_score` / `contract_score_u8` payload fields.
 
 ## Future Work
 
-- Deploy contract to Casper Testnet with funded key.
 - Add Odra host/runtime tests for contract permission, freeze, and checked-arithmetic behavior.
+- Add an Odra-aware caller for `submit_assessment`, whose `Verdict` enum is exposed as `CLType::Any` and cannot be represented by plain `casper-client` JSON args.
 - Connect real satellite/auditor data providers.
 - Add x402/MCP paid evidence retrieval step.
-- Store Testnet deploy hashes and report hashes in final submission.
+- Store live `submit_assessment` hashes and report hashes in final submission once the Odra-aware caller is added.
 
 ## Casper Testnet Proof Fields
 
-Do not fill these until deployment is actually complete:
-
 ```text
-Deploy hash: TODO
-Contract/package hash: TODO
-Explorer URL: TODO
-Example submit_assessment transaction: TODO
+Deploy transaction hash: b7894174d8ecbfcfaf9c6489ef585350682327e1743d81cc8d5f2c3e7f73209b
+Deploy explorer URL: https://testnet.cspr.live/transaction/b7894174d8ecbfcfaf9c6489ef585350682327e1743d81cc8d5f2c3e7f73209b
+Package hash: hash-83ea74960c52916ed6acef556c5cb3133a69599bf244ea178130f47bec1fbcd0
+Contract hash: contract-a33100431b65248f7a870cbce288f07e62c82b20e06abd6f5443adf87ce9c16b
+Deployment account: 0150c8174c9c14318b0a156a97b1d0f5fac3eaa175f599ebf6865364dfbfb15384
+Example register_project transaction: b4876886ba0e344a3c91f50fca899f11006e8a4f03ab5b19f2c5de80e9b8cd72
+Example register_project explorer URL: https://testnet.cspr.live/transaction/b4876886ba0e344a3c91f50fca899f11006e8a4f03ab5b19f2c5de80e9b8cd72
+Example submit_assessment transaction: not yet submitted; requires Odra-aware serialization for the Verdict enum / CLType::Any argument.
 ```

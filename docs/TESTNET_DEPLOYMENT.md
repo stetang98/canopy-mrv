@@ -1,8 +1,8 @@
 # Casper Testnet Deployment
 
-Current status: WASM built locally and Testnet RPC is reachable; waiting for the generated Casper Testnet account to be funded before sending the transaction.
+Current status: deployed to Casper Testnet and verified through `casper-client get-transaction` plus account named keys.
 
-CanopyMRV currently demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, and a local Casper/Odra WASM artifact. Do not claim a live Casper Testnet deployment until the fields below are filled with real on-chain proof.
+CanopyMRV currently demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, a local Casper/Odra WASM artifact, a live Casper Testnet deployment, and one successful `register_project` transaction.
 
 ## Local Tooling Status
 
@@ -34,7 +34,7 @@ Default reachable Testnet RPC:
 https://node.testnet.casper.network
 ```
 
-## Required Inputs
+## Reproduce Deployment
 
 Deployment requires a funded Casper Testnet key. Do not paste or commit private keys.
 
@@ -52,10 +52,14 @@ Public key hex: 0150c8174c9c14318b0a156a97b1d0f5fac3eaa175f599ebf6865364dfbfb153
 Account hash: account-hash-95d3b98c0d31121a45e7619a7d354b5f6054ec100116fc9a3ef1ab041ed4e138
 ```
 
-Fund it through the Casper Testnet faucet:
+This account was funded on Testnet through CSPR.live before deployment.
+
+Funding transfer:
 
 ```text
-https://testnet.cspr.live/tools/faucet
+Transfer hash: 0a34cd710e182c42244d019bb22479fa3fb364f933f4ae9b0cec0180b25ff48f
+Transfer amount: 1000 CSPR
+Explorer URL: https://testnet.cspr.live/transaction/0a34cd710e182c42244d019bb22479fa3fb364f933f4ae9b0cec0180b25ff48f
 ```
 
 Check the funded account:
@@ -81,20 +85,45 @@ SECRET_KEY=.secrets/casper-testnet/secret_key.pem \
 ./scripts/casper/deploy-canopy-mrv.sh
 ```
 
-## Proof To Record
+## Deployment Proof
 
-Fill this only after a real deployment:
+Real Casper Testnet proof:
 
 ```text
-Deploy hash: TODO
-Contract/package hash: TODO
-Explorer URL: TODO
-Example register_project transaction: TODO
-Example submit_assessment transaction: TODO
+Deploy transaction hash: b7894174d8ecbfcfaf9c6489ef585350682327e1743d81cc8d5f2c3e7f73209b
+Deploy explorer URL: https://testnet.cspr.live/transaction/b7894174d8ecbfcfaf9c6489ef585350682327e1743d81cc8d5f2c3e7f73209b
+Deploy block height: 8425116
+Deploy block hash: c2dd99873e8cc6c673a86a844a53aa4c2c79f5b9a0ab5ee184a1de55597107d5
+Deployment account public key: 0150c8174c9c14318b0a156a97b1d0f5fac3eaa175f599ebf6865364dfbfb15384
+Deployment account hash: account-hash-95d3b98c0d31121a45e7619a7d354b5f6054ec100116fc9a3ef1ab041ed4e138
+Package named key: canopy_mrv_registry_package_hash
+Package hash: hash-83ea74960c52916ed6acef556c5cb3133a69599bf244ea178130f47bec1fbcd0
+Contract package hash: contract-package-83ea74960c52916ed6acef556c5cb3133a69599bf244ea178130f47bec1fbcd0
+Contract hash: contract-a33100431b65248f7a870cbce288f07e62c82b20e06abd6f5443adf87ce9c16b
+Contract WASM hash: contract-wasm-b94b39dbdfceffe0543d563a3d09f73a86d3fb2e3bfa907fbe41e8765c5f7001
+WASM artifact SHA-256: 4890c3845baf20ab9f16be6e7d3de4083ea6d137a6e88b3d0aadfc3668da4511
 ```
 
-After these are filled, update:
+Verified account named keys after deployment:
 
-- `README.md`
-- `docs/SUBMISSION_DRAFT.md`
-- `docs/VIDEO_UPLOAD_NOTES.md`
+```text
+canopy_mrv_registry_package_hash = hash-83ea74960c52916ed6acef556c5cb3133a69599bf244ea178130f47bec1fbcd0
+canopy_mrv_registry_package_hash_access_token = present; URef value intentionally omitted
+```
+
+## Example Contract Transaction
+
+The deployed contract was called once with the clean demo project registration payload:
+
+```text
+Entry point: register_project
+Transaction hash: b4876886ba0e344a3c91f50fca899f11006e8a4f03ab5b19f2c5de80e9b8cd72
+Explorer URL: https://testnet.cspr.live/transaction/b4876886ba0e344a3c91f50fca899f11006e8a4f03ab5b19f2c5de80e9b8cd72
+Block height: 8425143
+Project ID: KM-MANGROVE-042
+Project name: Kampot Mangrove Restoration
+Region: Kampot, Cambodia
+Methodology: VM0033 tidal wetland restoration
+```
+
+`submit_assessment` has not been submitted yet. The deployed ABI exposes the Odra `Verdict` enum as `CLType::Any`, and `casper-client` explicitly cannot represent `Any` through JSON session args. The correct next step is an Odra-aware caller or host/runtime test harness that serializes `Verdict::Issue` safely.

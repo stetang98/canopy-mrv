@@ -43,4 +43,15 @@ The generated WASM is written to `wasm/CanopyMrvRegistry.wasm` and can then be d
 
 ## Current Status
 
-The Rust contract compile-checks for host and `wasm32-unknown-unknown`, including source-level owner/agent write authorization and checked credit arithmetic. A deployable WASM artifact has been built at `wasm/CanopyMrvRegistry.wasm`. This repository does not include Odra host/runtime tests yet, so do not describe the contract behavior as runtime-tested. The TypeScript Vitest suite covers the off-chain MRV agent, evidence validation, and demo registry flow used by the web app. Live Casper Testnet deployment still requires a funded testnet account and recorded transaction proof.
+The Rust contract compile-checks for host and `wasm32-unknown-unknown`, including source-level owner/agent write authorization and checked credit arithmetic. A deployable WASM artifact has been built at `wasm/CanopyMrvRegistry.wasm` and deployed to Casper Testnet.
+
+Testnet proof:
+
+```text
+Deploy transaction: b7894174d8ecbfcfaf9c6489ef585350682327e1743d81cc8d5f2c3e7f73209b
+Package hash: hash-83ea74960c52916ed6acef556c5cb3133a69599bf244ea178130f47bec1fbcd0
+Contract hash: contract-a33100431b65248f7a870cbce288f07e62c82b20e06abd6f5443adf87ce9c16b
+Example register_project transaction: b4876886ba0e344a3c91f50fca899f11006e8a4f03ab5b19f2c5de80e9b8cd72
+```
+
+This repository does not include Odra host/runtime tests yet, so do not describe the contract behavior as runtime-tested. The TypeScript Vitest suite covers the off-chain MRV agent, evidence validation, and demo registry flow used by the web app. A live `submit_assessment` transaction is still future work because its Odra `Verdict` enum is exposed as `CLType::Any`, which plain `casper-client` JSON args cannot represent.

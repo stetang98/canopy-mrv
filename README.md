@@ -97,10 +97,21 @@ Current verified status:
 
 ## Casper Contract Status
 
-The Odra contract source is compile-checked and includes source-level owner/agent authorization plus checked credit arithmetic. A deployable Casper/Odra WASM artifact has been built at `contracts/canopy-mrv-registry/wasm/CanopyMrvRegistry.wasm`, but this repository does not include Odra host/runtime contract tests yet. It has not been deployed to Casper Testnet from this machine. Deployment still requires:
+The Odra contract source is compile-checked and includes source-level owner/agent authorization plus checked credit arithmetic. A Casper/Odra WASM artifact has been built at `contracts/canopy-mrv-registry/wasm/CanopyMrvRegistry.wasm` and deployed to Casper Testnet.
 
-- funded Casper Testnet account
-- final deploy transaction sent with `scripts/casper/deploy-canopy-mrv.sh`
+Testnet proof:
+
+- Deploy transaction: `b7894174d8ecbfcfaf9c6489ef585350682327e1743d81cc8d5f2c3e7f73209b`
+- Deploy explorer: `https://testnet.cspr.live/transaction/b7894174d8ecbfcfaf9c6489ef585350682327e1743d81cc8d5f2c3e7f73209b`
+- Deploy block height: `8425116`
+- Package named key: `canopy_mrv_registry_package_hash`
+- Package hash: `hash-83ea74960c52916ed6acef556c5cb3133a69599bf244ea178130f47bec1fbcd0`
+- Contract hash: `contract-a33100431b65248f7a870cbce288f07e62c82b20e06abd6f5443adf87ce9c16b`
+- WASM hash: `contract-wasm-b94b39dbdfceffe0543d563a3d09f73a86d3fb2e3bfa907fbe41e8765c5f7001`
+- Deployment account: `0150c8174c9c14318b0a156a97b1d0f5fac3eaa175f599ebf6865364dfbfb15384`
+- Example `register_project` transaction: `b4876886ba0e344a3c91f50fca899f11006e8a4f03ab5b19f2c5de80e9b8cd72`
+
+This repository does not include Odra host/runtime contract tests yet. The web app still presents logical Casper payload previews rather than signing contract calls from the browser.
 
 See:
 
@@ -127,18 +138,18 @@ Mobile:
 ## Known Limitations
 
 - Demo evidence is fixture-based, not a live satellite/auditor API.
-- Testnet deployment is not claimed until a funded key is used and the transaction hash is recorded.
 - Casper/Odra behavior is compile-checked at source level; add Odra host/runtime tests before treating contract behavior as fully tested.
+- The contract is deployed and a `register_project` example transaction is recorded, but `submit_assessment` is not yet submitted from this repo because its Odra `Verdict` enum is exposed as `CLType::Any`; add an Odra-aware caller or runtime harness before claiming an on-chain assessment write.
 - `pnpm-workspace.yaml` contains temporary Vitest release-age exclusions added by pnpm during urgent security upgrades; remove them after the release-age policy window passes.
 
-## Remaining Submission Blockers
+## Remaining Submission Items
 
-Current status: this repository demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, and built Casper/Odra WASM artifact. It does not yet claim a live Casper Testnet deployment or real transaction hash.
+Current status: this repository demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, built Casper/Odra WASM artifact, live Casper Testnet deployment, and a successful on-chain `register_project` example.
 
 Before final DoraHacks submission:
 
-- deploy to Casper Testnet with a funded key
-- record deploy hash, contract/package hash, explorer URL, and at least one `submit_assessment` transaction hash
+- add a hosted demo URL if available
+- optionally add an Odra-aware `submit_assessment` transaction hash
 
 ## Team
 
