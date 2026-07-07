@@ -18,7 +18,7 @@ The web cockpit shows two judge-ready scenarios: a clean mangrove restoration bu
 
 The repository includes compile-checked Casper/Odra registry contract source with source-level owner/authorized-agent write controls, score validation, freeze behavior, latest-assessment storage, and checked credit arithmetic. A local Casper/Odra WASM artifact has been built at `contracts/canopy-mrv-registry/wasm/CanopyMrvRegistry.wasm` and deployed to Casper Testnet. The deployment account executed one successful `register_project` call, one successful clean `ISSUE` assessment call, and one successful conflict `FREEZE` assessment call for the demo project.
 
-The conflict `FREEZE` transaction is a later assessment on the same demo project after conflict evidence; the clean `ISSUE` transaction remains historical on-chain proof of the issuance path.
+The conflict `FREEZE` transaction is a later assessment on the same demo project after conflict evidence; the clean `ISSUE` transaction remains historical on-chain proof of the issuance path. The conflict assessment records zero newly issued credits for that assessment and freezes future issuance; it does not implement credit revocation or token burn for earlier issuance.
 
 Current status: this submission demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, built Casper/Odra WASM artifact, live Casper Testnet deployment, a successful on-chain `register_project` example, a successful on-chain clean `ISSUE` assessment, and a successful on-chain conflict `FREEZE` assessment. It does not yet claim Odra host/runtime test coverage or browser-signed Casper transactions from the web UI.
 

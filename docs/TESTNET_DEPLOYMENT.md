@@ -143,7 +143,7 @@ Requested credits: 1280
 Execution error: null
 ```
 
-The deployed contract was then called with the conflict demo assessment payload. This later transaction intentionally freezes the same demo project after conflict evidence; the clean issuance transaction above remains historical on-chain proof.
+The deployed contract was then called with the conflict demo assessment payload. This later transaction intentionally freezes the same demo project after conflict evidence; the clean issuance transaction above remains historical on-chain proof. The conflict assessment records zero newly issued credits for that assessment and freezes future issuance; it does not revoke or burn the earlier clean issuance credits.
 
 ```text
 Entry point: submit_assessment

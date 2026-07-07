@@ -144,6 +144,7 @@ Mobile:
 
 - Demo evidence is fixture-based, not a live satellite/auditor API.
 - Casper/Odra behavior is compile-checked at source level; add Odra host/runtime tests before treating contract behavior as fully tested.
+- The conflict `FREEZE` assessment records zero newly issued credits for that later assessment and freezes future issuance; it does not implement revocation or burning of previously issued credits.
 - The web app presents logical Casper payload previews; Testnet deployment and example contract calls are documented separately instead of being browser-signed from the UI.
 - `pnpm-workspace.yaml` contains temporary Vitest release-age exclusions added by pnpm during urgent security upgrades; remove them after the release-age policy window passes.
 
