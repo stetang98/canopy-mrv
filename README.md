@@ -26,7 +26,7 @@ apps/web/                         React/Vite MRV cockpit
 contracts/canopy-mrv-registry/    Casper/Odra registry contract source
 fixtures/evidence/                Clean and conflict demo evidence bundles
 packages/core/                    MRV agent, canonical hashing, registry model, CLI
-docs/                             Screenshots, reviewer handoff, submission draft
+docs/                             Screenshots, final demo video, submission draft
 ```
 
 ## Setup
@@ -80,6 +80,7 @@ pnpm test
 pnpm typecheck
 pnpm build
 pnpm contract:check
+pnpm contract:build
 pnpm audit --audit-level high
 pnpm audit --prod --audit-level high
 ```
@@ -90,30 +91,22 @@ Current verified status:
 - TypeScript typecheck passes for core and web.
 - Web production build passes with Vite 6.4.3.
 - `pnpm contract:check` passes `cargo fmt --check`, `cargo clippy -- -D warnings`, host `cargo check`, and `wasm32-unknown-unknown` `cargo check`.
+- `pnpm contract:build` produces `contracts/canopy-mrv-registry/wasm/CanopyMrvRegistry.wasm`.
 - High-severity dependency audit is clean for all dependencies and production dependencies.
 - Local dev-server smoke check returns the Vite app, and the production bundle contains the clean/conflict scenario labels plus `report_score` / `contract_score_u8` payload fields.
 
 ## Casper Contract Status
 
-The Odra contract source is compile-checked and includes source-level owner/agent authorization plus checked credit arithmetic, but this repository does not include Odra host/runtime contract tests yet. It has not been deployed to Casper Testnet from this machine. Deployment still requires:
+The Odra contract source is compile-checked and includes source-level owner/agent authorization plus checked credit arithmetic. A deployable Casper/Odra WASM artifact has been built at `contracts/canopy-mrv-registry/wasm/CanopyMrvRegistry.wasm`, but this repository does not include Odra host/runtime contract tests yet. It has not been deployed to Casper Testnet from this machine. Deployment still requires:
 
-- funded Casper Testnet key
-- `cargo-odra`
-- `casper-client`
-- final WASM path confirmed after `cargo odra build -b casper`
+- funded Casper Testnet account
+- final deploy transaction sent with `scripts/casper/deploy-canopy-mrv.sh`
 
 See:
 
 - `contracts/canopy-mrv-registry/README.md`
 - `scripts/casper/deploy-canopy-mrv.sh`
 - `docs/TESTNET_DEPLOYMENT.md`
-
-## Code Review Handoff
-
-For teammate review, start with:
-
-- `docs/TEAMMATE_CODE_REVIEW_HANDOFF.md`
-- `docs/REVIEWER_HANDOFF.md`
 
 ## Screenshots
 
@@ -138,14 +131,12 @@ Mobile:
 - Casper/Odra behavior is compile-checked at source level; add Odra host/runtime tests before treating contract behavior as fully tested.
 - `pnpm-workspace.yaml` contains temporary Vitest release-age exclusions added by pnpm during urgent security upgrades; remove them after the release-age policy window passes.
 
-## Submission Blockers
+## Remaining Submission Blockers
 
-Current status: this repository demonstrates a local, fixture-backed MRV agent and compile-checked Casper/Odra registry source. It does not yet claim a live Casper Testnet deployment or real transaction hash.
+Current status: this repository demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, and built Casper/Odra WASM artifact. It does not yet claim a live Casper Testnet deployment or real transaction hash.
 
 Before final DoraHacks submission:
 
-- publish the public GitHub repository
-- upload or link the public demo video
 - deploy to Casper Testnet with a funded key
 - record deploy hash, contract/package hash, explorer URL, and at least one `submit_assessment` transaction hash
 

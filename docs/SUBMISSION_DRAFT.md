@@ -1,6 +1,6 @@
 # DoraHacks Submission Draft
 
-Use this as copy-paste source for the Casper Agentic Buildathon submission. Replace placeholder links after GitHub/video/demo publication.
+Use this as copy-paste source for the Casper Agentic Buildathon submission. Replace only the hosted demo URL and Casper Testnet proof fields after deployment.
 
 ## Project Name
 
@@ -16,9 +16,9 @@ CanopyMRV is an agentic MRV prototype for carbon-credit issuance and risk contro
 
 The web cockpit shows two judge-ready scenarios: a clean mangrove restoration bundle that produces an ISSUE verdict, and a conflicting bundle that produces a FREEZE verdict. Each run displays the evidence hash, report hash, risk flags, registry projection, and logical Casper payload preview for `register_project` and `submit_assessment`.
 
-The repository includes compile-checked Casper/Odra registry contract source with source-level owner/authorized-agent write controls, score validation, freeze behavior, latest-assessment storage, and checked credit arithmetic. Live Testnet deployment and runtime-tested contract behavior are intentionally not claimed until funded Casper Testnet keys, Odra host/runtime tests, and the Odra/Casper deployment toolchain are available.
+The repository includes compile-checked Casper/Odra registry contract source with source-level owner/authorized-agent write controls, score validation, freeze behavior, latest-assessment storage, and checked credit arithmetic. A local Casper/Odra WASM artifact has been built at `contracts/canopy-mrv-registry/wasm/CanopyMrvRegistry.wasm`. Live Testnet deployment and runtime-tested contract behavior are intentionally not claimed until a funded Casper Testnet account, a recorded transaction hash, and Odra host/runtime tests are available.
 
-Current status: this submission demonstrates a local, fixture-backed MRV agent and compile-checked Casper/Odra registry source. It does not yet claim a live Casper Testnet deployment or real transaction hash.
+Current status: this submission demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, and built Casper/Odra WASM artifact. It does not yet claim a live Casper Testnet deployment or real transaction hash.
 
 ## Track Fit
 
@@ -38,7 +38,7 @@ CanopyMRV fits the Agentic AI + RWA/impact finance direction:
 - Vitest
 - @noble/hashes SHA-256
 - Rust
-- Odra / Casper contract source
+- Odra / Casper contract source and WASM artifact
 
 ## Repository
 
@@ -77,7 +77,7 @@ Recorded video flow:
 4. Show `register_project` and `submit_assessment` logical payload previews.
 5. Switch to conflict scenario -> FREEZE.
 6. Point to risk flags and zero credits.
-7. Mention Casper/Odra contract source is compile-checked and ready for Odra host/runtime testing plus Testnet deployment once funded key/tooling is available.
+7. Mention Casper/Odra contract source is compile-checked and a WASM artifact has been built; final Testnet proof still requires funded key and recorded transaction hash.
 
 ## How To Run
 
@@ -87,6 +87,7 @@ pnpm test
 pnpm typecheck
 pnpm build
 pnpm contract:check
+pnpm contract:build
 pnpm dev
 ```
 
@@ -104,13 +105,13 @@ If that port is busy, Vite will print another local port.
 - Web production build passing.
 - High-severity npm audit clean.
 - Casper/Odra contract source passes host and WASM target compile checks through `pnpm contract:check`.
+- Casper/Odra deployment WASM built locally at `contracts/canopy-mrv-registry/wasm/CanopyMrvRegistry.wasm` with SHA-256 `4890c3845baf20ab9f16be6e7d3de4083ea6d137a6e88b3d0aadfc3668da4511`.
 - Local dev-server smoke check returned the Vite app, and the production bundle contains the clean/conflict scenario labels plus `report_score` / `contract_score_u8` payload fields.
 
 ## Future Work
 
 - Deploy contract to Casper Testnet with funded key.
 - Add Odra host/runtime tests for contract permission, freeze, and checked-arithmetic behavior.
-- Add actual `cargo odra build -b casper` artifact path once cargo-odra is installed.
 - Connect real satellite/auditor data providers.
 - Add x402/MCP paid evidence retrieval step.
 - Store Testnet deploy hashes and report hashes in final submission.

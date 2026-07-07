@@ -7,6 +7,7 @@
   "scripts": {
     "test": "vitest run --config vitest.config.ts",
     "build": "pnpm --filter @canopymrv/core build && pnpm --filter @canopymrv/web build",
+    "contract:build": "cd contracts/canopy-mrv-registry && cargo odra build",
     "contract:check": "cd contracts/canopy-mrv-registry && cargo fmt --check && cargo clippy -- -D warnings && cargo check && cargo check --target wasm32-unknown-unknown",
     "dev": "pnpm --filter @canopymrv/web dev --host 127.0.0.1",
     "demo:agent": "pnpm --filter @canopymrv/core demo -- ../../fixtures/evidence/mangrove-clean.json",

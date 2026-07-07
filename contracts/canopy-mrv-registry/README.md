@@ -31,15 +31,16 @@ cargo check --target wasm32-unknown-unknown
 
 ## Casper WASM Build Path
 
-Install the Odra CLI and Casper tooling, then build for Casper:
+Install the Odra CLI plus WASM post-processing tools, then build for Casper:
 
 ```bash
 cargo install cargo-odra
-cargo odra build -b casper
+brew install binaryen wabt
+cargo odra build
 ```
 
-The generated WASM can then be deployed to Casper Testnet with `casper-client` through `scripts/casper/deploy-canopy-mrv.sh`.
+The generated WASM is written to `wasm/CanopyMrvRegistry.wasm` and can then be deployed to Casper Testnet with `casper-client` through `scripts/casper/deploy-canopy-mrv.sh`.
 
 ## Current Status
 
-The Rust contract compile-checks for host and `wasm32-unknown-unknown`, including source-level owner/agent write authorization and checked credit arithmetic. This repository does not include Odra host/runtime tests yet, so do not describe the contract behavior as runtime-tested. The TypeScript Vitest suite covers the off-chain MRV agent, evidence validation, and demo registry flow used by the web app. Live Casper Testnet deployment still requires a funded testnet key and local `cargo-odra` / `casper-client` tooling.
+The Rust contract compile-checks for host and `wasm32-unknown-unknown`, including source-level owner/agent write authorization and checked credit arithmetic. A deployable WASM artifact has been built at `wasm/CanopyMrvRegistry.wasm`. This repository does not include Odra host/runtime tests yet, so do not describe the contract behavior as runtime-tested. The TypeScript Vitest suite covers the off-chain MRV agent, evidence validation, and demo registry flow used by the web app. Live Casper Testnet deployment still requires a funded testnet account and recorded transaction proof.
