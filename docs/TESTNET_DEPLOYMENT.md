@@ -2,7 +2,7 @@
 
 Current status: deployed to Casper Testnet and verified through `casper-client get-transaction` plus account named keys.
 
-CanopyMRV currently demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, a local Casper/Odra WASM artifact, a live Casper Testnet deployment, one successful `register_project` transaction, and one successful clean-case `submit_assessment` transaction.
+CanopyMRV currently demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, a local Casper/Odra WASM artifact, a live Casper Testnet deployment, one successful `register_project` transaction, one successful clean `ISSUE` assessment transaction, and one successful conflict `FREEZE` assessment transaction.
 
 ## Local Tooling Status
 
@@ -143,4 +143,21 @@ Requested credits: 1280
 Execution error: null
 ```
 
-The deployed ABI exposes `submit_assessment.verdict` as `U8`. The clean demo submitted `Issue` as `0`, matching the contract enum order.
+The deployed contract was then called with the conflict demo assessment payload. This later transaction intentionally freezes the same demo project after conflict evidence; the clean issuance transaction above remains historical on-chain proof.
+
+```text
+Entry point: submit_assessment
+Transaction hash: 2727298ee62211bd5c0b23c8b0d7405ea7c62a37cbc6673f5132083108303a8a
+Explorer URL: https://testnet.cspr.live/transaction/2727298ee62211bd5c0b23c8b0d7405ea7c62a37cbc6673f5132083108303a8a
+Block height: 8425807
+Block hash: 3375d55d1916ff580bbebb9fdbcc52c932e436555634cf5728a0336d8b651cfd
+Project ID: KM-MANGROVE-042
+Evidence hash: sha256:0bfb921d0469e34a796fecd5cb990e7e8e0dad6231856416e50291dd99f281b7
+Report hash: sha256:4d402729c552982fbbf863ac1ce6314f2acf17bb8db02540803b0aeadccc43e7
+Score: 0
+Verdict: 2 (Freeze)
+Requested credits: 1280
+Execution error: null
+```
+
+The deployed ABI exposes `submit_assessment.verdict` as `U8`. The clean demo submitted `Issue` as `0`; the conflict demo submitted `Freeze` as `2`, matching the contract enum order.

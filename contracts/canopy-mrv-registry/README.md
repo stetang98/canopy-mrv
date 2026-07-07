@@ -52,7 +52,8 @@ Deploy transaction: b7894174d8ecbfcfaf9c6489ef585350682327e1743d81cc8d5f2c3e7f73
 Package hash: hash-83ea74960c52916ed6acef556c5cb3133a69599bf244ea178130f47bec1fbcd0
 Contract hash: contract-a33100431b65248f7a870cbce288f07e62c82b20e06abd6f5443adf87ce9c16b
 Example register_project transaction: b4876886ba0e344a3c91f50fca899f11006e8a4f03ab5b19f2c5de80e9b8cd72
-Example submit_assessment transaction: 343b57f7ff83a633d89540bd51224708473e2f2013a531fb37bf00fbf4b1d082
+Example clean submit_assessment transaction: 343b57f7ff83a633d89540bd51224708473e2f2013a531fb37bf00fbf4b1d082
+Example conflict submit_assessment transaction: 2727298ee62211bd5c0b23c8b0d7405ea7c62a37cbc6673f5132083108303a8a
 ```
 
-This repository does not include Odra host/runtime tests yet, so do not describe the contract behavior as runtime-tested. The TypeScript Vitest suite covers the off-chain MRV agent, evidence validation, and demo registry flow used by the web app. The deployed ABI exposes `submit_assessment.verdict` as `U8`; the clean demo submitted `Issue` as `0`.
+This repository does not include Odra host/runtime tests yet, so do not describe the contract behavior as runtime-tested. The TypeScript Vitest suite covers the off-chain MRV agent, evidence validation, and demo registry flow used by the web app. The deployed ABI exposes `submit_assessment.verdict` as `U8`; the clean demo submitted `Issue` as `0`, and the conflict demo submitted `Freeze` as `2`.

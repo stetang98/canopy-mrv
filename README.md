@@ -111,8 +111,10 @@ Testnet proof:
 - WASM hash: `contract-wasm-b94b39dbdfceffe0543d563a3d09f73a86d3fb2e3bfa907fbe41e8765c5f7001`
 - Deployment account: `0150c8174c9c14318b0a156a97b1d0f5fac3eaa175f599ebf6865364dfbfb15384`
 - Example `register_project` transaction: `b4876886ba0e344a3c91f50fca899f11006e8a4f03ab5b19f2c5de80e9b8cd72`
-- Example `submit_assessment` transaction: `343b57f7ff83a633d89540bd51224708473e2f2013a531fb37bf00fbf4b1d082`
-- Example `submit_assessment` explorer: `https://testnet.cspr.live/transaction/343b57f7ff83a633d89540bd51224708473e2f2013a531fb37bf00fbf4b1d082`
+- Example clean `submit_assessment` transaction: `343b57f7ff83a633d89540bd51224708473e2f2013a531fb37bf00fbf4b1d082`
+- Example clean `submit_assessment` explorer: `https://testnet.cspr.live/transaction/343b57f7ff83a633d89540bd51224708473e2f2013a531fb37bf00fbf4b1d082`
+- Example conflict `submit_assessment` transaction: `2727298ee62211bd5c0b23c8b0d7405ea7c62a37cbc6673f5132083108303a8a`
+- Example conflict `submit_assessment` explorer: `https://testnet.cspr.live/transaction/2727298ee62211bd5c0b23c8b0d7405ea7c62a37cbc6673f5132083108303a8a`
 
 This repository does not include Odra host/runtime contract tests yet. The web app still presents logical Casper payload previews rather than signing contract calls from the browser.
 
@@ -147,7 +149,7 @@ Mobile:
 
 ## Remaining Submission Items
 
-Current status: this repository demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, built Casper/Odra WASM artifact, live Casper Testnet deployment, one successful on-chain `register_project` example, and one successful on-chain clean-case `submit_assessment` example.
+Current status: this repository demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, built Casper/Odra WASM artifact, live Casper Testnet deployment, one successful on-chain `register_project` example, one successful on-chain clean `ISSUE` assessment, and one successful on-chain conflict `FREEZE` assessment.
 
 Before final DoraHacks submission:
 
