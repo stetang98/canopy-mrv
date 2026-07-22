@@ -2,6 +2,8 @@
 
 Agentic carbon-credit MRV cockpit and Casper/Odra registry prototype for the Casper Agentic Buildathon.
 
+Live demo: https://canopy-mrv.vercel.app · Demo video: https://youtu.be/x371ZInTrww
+
 CanopyMRV ingests a carbon project evidence bundle, validates the evidence shape, computes deterministic SHA-256 evidence and report hashes, scores the MRV risk, recommends `ISSUE`, `REVIEW`, or `FREEZE`, and prepares logical Casper registry payload previews for `register_project` and `submit_assessment`.
 
 ## Why This Direction
@@ -150,18 +152,17 @@ Mobile:
 
 Current status: this repository demonstrates a local, fixture-backed MRV agent, compile-checked Casper/Odra registry source, built Casper/Odra WASM artifact, live Casper Testnet deployment, one successful on-chain `register_project` example, one successful on-chain clean `ISSUE` assessment, and one successful on-chain conflict `FREEZE` assessment.
 
-Before final DoraHacks submission:
-
-- add a hosted demo URL if available
+Submitted to the Final Round with a hosted cockpit at https://canopy-mrv.vercel.app and a public
+demo video at https://youtu.be/x371ZInTrww.
 
 ## Launch Plan
 
 CanopyMRV is intended to continue past the Buildathon. The current build is a working Casper Testnet deployment running on fixture-backed evidence. The steps below are what turn it into something a registry, underwriter, or credit buyer can run against real data, ordered by what has to be true before the next step is worth doing.
 
-Phase 1 — make the current build inspectable:
+Phase 1 — make the current build inspectable (done):
 
-- publish a hosted demo URL so the cockpit can be opened without a local checkout
-- host the demo video publicly instead of serving it as a repository file (done: https://youtu.be/x371ZInTrww)
+- hosted cockpit at https://canopy-mrv.vercel.app, openable without a local checkout
+- demo video hosted publicly at https://youtu.be/x371ZInTrww instead of served as a repository file
 
 Phase 2 — make contract behavior trustworthy:
 
