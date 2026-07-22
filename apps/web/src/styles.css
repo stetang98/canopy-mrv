@@ -365,3 +365,50 @@ code {
     align-items: flex-start;
   }
 }
+
+.chainProof {
+  margin-top: 16px;
+}
+
+.chainRows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.chainRows div {
+  padding: 12px;
+  border: 1px solid rgba(30, 55, 40, 0.1);
+  border-radius: 8px;
+  background: rgba(247, 250, 245, 0.8);
+}
+
+.chainRows span {
+  display: block;
+  color: #627166;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.chainRows strong {
+  display: block;
+  margin-top: 8px;
+  color: #17211b;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.chainProof .flagList {
+  margin-top: 12px;
+}
+
+.chainNote {
+  margin: 12px 0 0;
+  color: #627166;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.chainNote a {
+  color: #2f6d43;
+}

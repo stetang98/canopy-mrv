@@ -120,6 +120,8 @@ Testnet proof:
 
 This repository does not include Odra host/runtime contract tests yet. The web app still presents logical Casper payload previews rather than signing contract calls from the browser.
 
+The cockpit does, however, read the result back. Its `Casper Testnet Verification` panel queries a public Casper Testnet node for the transaction that recorded the selected scenario, decodes the strings the call wrote into global state, and checks them against the evidence and report hashes computed in the browser. That read path needs no wallet, no key, and no gas, so anyone can reproduce it. Writes stay restricted to the contract's authorized agent.
+
 See:
 
 - `contracts/canopy-mrv-registry/README.md`
@@ -145,7 +147,7 @@ Mobile:
 - Demo evidence is fixture-based, not a live satellite/auditor API.
 - Casper/Odra behavior is compile-checked at source level; add Odra host/runtime tests before treating contract behavior as fully tested.
 - The conflict `FREEZE` assessment records zero newly issued credits for that later assessment and freezes future issuance; it does not implement revocation or burning of previously issued credits.
-- The web app presents logical Casper payload previews; Testnet deployment and example contract calls are documented separately instead of being browser-signed from the UI.
+- The web app reads recorded assessments back from Casper Testnet and verifies their hashes, but it does not sign new contract calls from the browser; writes are made by the authorized agent out of band.
 - `pnpm-workspace.yaml` contains temporary Vitest release-age exclusions added by pnpm during urgent security upgrades; remove them after the release-age policy window passes.
 
 ## Remaining Submission Items
@@ -166,6 +168,7 @@ Phase 1 — make the current build inspectable (done):
 
 Phase 2 — make contract behavior trustworthy:
 
+- read recorded assessments back from Testnet in the cockpit and verify their hashes (done)
 - add Odra host/runtime tests so registry behavior is verified at runtime, not only compile-checked
 - submit assessments directly from the UI via browser wallet signing (CSPR.click) or a backend relayer, replacing the current logical payload previews
 

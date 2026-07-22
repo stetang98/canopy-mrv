@@ -20,6 +20,7 @@ import {
 } from "@canopymrv/core";
 import cleanEvidence from "../../../fixtures/evidence/mangrove-clean.json";
 import conflictEvidence from "../../../fixtures/evidence/mangrove-conflict.json";
+import { ChainProof } from "./ChainProof";
 
 type ScenarioId = "clean" | "conflict";
 
@@ -27,6 +28,8 @@ interface Scenario {
   id: ScenarioId;
   label: string;
   evidence: EvidenceBundle;
+  // The Testnet call that recorded this scenario's assessment on chain.
+  transactionHash: string;
 }
 
 interface RegistryProjection {
@@ -42,12 +45,16 @@ const scenarios: Scenario[] = [
   {
     id: "clean",
     label: "Clean issuance",
-    evidence: cleanEvidence as EvidenceBundle
+    evidence: cleanEvidence as EvidenceBundle,
+    transactionHash:
+      "343b57f7ff83a633d89540bd51224708473e2f2013a531fb37bf00fbf4b1d082"
   },
   {
     id: "conflict",
     label: "Conflict freeze",
-    evidence: conflictEvidence as EvidenceBundle
+    evidence: conflictEvidence as EvidenceBundle,
+    transactionHash:
+      "2727298ee62211bd5c0b23c8b0d7405ea7c62a37cbc6673f5132083108303a8a"
   }
 ];
 
@@ -161,6 +168,14 @@ export default function App() {
                 </div>
               ))}
             </div>
+          </Panel>
+
+          <Panel title="Casper Testnet Verification" icon={<ShieldCheck size={18} />}>
+            <ChainProof
+              evidenceHash={report.evidenceHash}
+              reportHash={report.reportHash}
+              transactionHash={scenario.transactionHash}
+            />
           </Panel>
 
           <Panel title="Risk Flags" icon={<AlertTriangle size={18} />}>
