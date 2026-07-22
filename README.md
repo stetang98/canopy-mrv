@@ -126,11 +126,9 @@ See:
 
 ## Screenshots
 
-Demo video:
+Demo video: https://youtu.be/x371ZInTrww
 
-```text
-docs/canopy-mrv-demo_v5.mp4
-```
+Also included in this repository at `docs/canopy-mrv-demo_v5.mp4`.
 
 Desktop:
 
@@ -163,7 +161,7 @@ CanopyMRV is intended to continue past the Buildathon. The current build is a wo
 Phase 1 — make the current build inspectable:
 
 - publish a hosted demo URL so the cockpit can be opened without a local checkout
-- host the demo video publicly instead of serving it as a repository file
+- host the demo video publicly instead of serving it as a repository file (done: https://youtu.be/x371ZInTrww)
 
 Phase 2 — make contract behavior trustworthy:
 
