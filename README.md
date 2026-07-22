@@ -156,9 +156,37 @@ Before final DoraHacks submission:
 
 - add a hosted demo URL if available
 
+## Launch Plan
+
+CanopyMRV is intended to continue past the Buildathon. The current build is a working Casper Testnet deployment running on fixture-backed evidence. The steps below are what turn it into something a registry, underwriter, or credit buyer can run against real data, ordered by what has to be true before the next step is worth doing.
+
+Phase 1 — make the current build inspectable:
+
+- publish a hosted demo URL so the cockpit can be opened without a local checkout
+- host the demo video publicly instead of serving it as a repository file
+
+Phase 2 — make contract behavior trustworthy:
+
+- add Odra host/runtime tests so registry behavior is verified at runtime, not only compile-checked
+- submit assessments directly from the UI via browser wallet signing (CSPR.click) or a backend relayer, replacing the current logical payload previews
+
+Phase 3 — replace fixtures with real evidence:
+
+- integrate live satellite and auditor data adapters in place of the bundled fixtures
+- retrieve paid evidence through x402 settlement and expose the agent as an MCP server
+
+Phase 4 — production:
+
+- external review of the registry contract before any value is at stake
+- Casper Mainnet deployment alongside a pilot project with a real credit issuer
+
+Project channels:
+
+- Code: https://github.com/stetang98/canopy-mrv
+- Builder: https://x.com/Stetang3438
+
 ## Team
 
 - Builder: Ste Tang
 - GitHub: https://github.com/stetang98
 - X/Twitter: https://x.com/Stetang3438
-- Telegram for hackathon verification: @Stetang
